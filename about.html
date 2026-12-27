@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=45" />
 </head>
 <body class="page--inner">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,88 +39,19 @@
   <header class="top-bar">
     <div class="top-bar__shell">
       <a class="top-bar__logo" href="index.html" aria-label="Love &amp; Light Bakery — Home">
-        <span class="top-bar__mark">
-          <span class="visually-hidden">Love &amp; Light</span>
-          <span class="top-bar__wordmark" aria-hidden="true">
-            <span class="love-with-donut">
-              <span class="love-with-donut__visual"
-                >L<svg
-                  class="love-o-donut"
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 200 200"
-                  focusable="false"
-                >
-                  <defs>
-                    <radialGradient id="barDoughGrad" cx="40%" cy="35%" r="65%">
-                      <stop offset="0%" stop-color="#f5d4a8" />
-                      <stop offset="55%" stop-color="#e8a86a" />
-                      <stop offset="100%" stop-color="#c97b3c" />
-                    </radialGradient>
-                    <radialGradient id="barIcingGrad" cx="45%" cy="40%" r="55%">
-                      <stop offset="0%" stop-color="#ffe8f4" />
-                      <stop offset="45%" stop-color="#f8b8d9" />
-                      <stop offset="100%" stop-color="#e89bc4" />
-                    </radialGradient>
-                    <mask id="barHoleMask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
-                      <rect x="0" y="0" width="200" height="200" fill="white" />
-                      <circle cx="100" cy="100" r="23" fill="black" />
-                    </mask>
-                  </defs>
-                  <g mask="url(#barHoleMask)">
-                    <circle cx="100" cy="100" r="72" fill="url(#barDoughGrad)" />
-                    <circle cx="100" cy="100" r="65" fill="url(#barIcingGrad)" />
-                    <g>
-                      <rect x="138" y="78" width="11" height="3.2" rx="1.6" fill="#fff59a" transform="rotate(18 138 78)" />
-                      <rect x="52" y="82" width="10" height="3" rx="1.5" fill="#a8e6cf" transform="rotate(-42 52 82)" />
-                      <rect x="124" y="118" width="10" height="3" rx="1.5" fill="#c4b5fd" transform="rotate(48 124 118)" />
-                      <rect x="72" y="128" width="11" height="3.2" rx="1.6" fill="#fdba74" transform="rotate(-8 72 128)" />
-                      <rect x="96" y="58" width="10" height="3" rx="1.5" fill="#93c5fd" transform="rotate(72 96 58)" />
-                      <rect x="152" y="96" width="9" height="2.8" rx="1.4" fill="#f9a8d4" transform="rotate(-22 152 96)" />
-                      <rect x="44" y="108" width="10" height="3" rx="1.5" fill="#fde68a" transform="rotate(35 44 108)" />
-                      <rect x="108" y="138" width="10" height="3" rx="1.5" fill="#86efac" transform="rotate(-55 108 138)" />
-                      <rect x="130" y="64" width="9" height="2.8" rx="1.4" fill="#c4b5fd" transform="rotate(102 130 64)" />
-                      <rect x="78" y="70" width="10" height="3" rx="1.5" fill="#fdba74" transform="rotate(-28 78 70)" />
-                      <rect x="58" y="118" width="11" height="3.2" rx="1.6" fill="#93c5fd" transform="rotate(12 58 118)" />
-                      <rect x="146" y="118" width="10" height="3" rx="1.5" fill="#fff59a" transform="rotate(-65 146 118)" />
-                      <rect x="76" y="84" width="9" height="2.8" rx="1.4" fill="#fca5a5" transform="rotate(40 76 84)" />
-                      <rect x="124" y="90" width="10" height="3" rx="1.5" fill="#a8e6cf" transform="rotate(-18 124 90)" />
-                      <rect x="68" y="96" width="9" height="2.8" rx="1.4" fill="#fde68a" transform="rotate(88 68 96)" />
-                      <rect x="118" y="122" width="10" height="3" rx="1.5" fill="#f9a8d4" transform="rotate(62 118 122)" />
-                      <circle cx="142" cy="88" r="2.2" fill="#fff59a" />
-                      <circle cx="54" cy="72" r="2" fill="#93c5fd" />
-                      <circle cx="92" cy="132" r="2.1" fill="#c4b5fd" />
-                      <circle cx="128" cy="132" r="2" fill="#86efac" />
-                      <circle cx="104" cy="72" r="2.2" fill="#fdba74" />
-                      <circle cx="62" cy="96" r="1.9" fill="#f9a8d4" />
-                      <circle cx="136" cy="108" r="2" fill="#fde68a" />
-                      <circle cx="74" cy="118" r="2.1" fill="#fff59a" />
-                    </g>
-                  </g>
-                </svg>ve</span>
-            </span>
-            <span class="top-bar__amp"> &amp; </span>
-            <span class="h1-glow top-bar__glow">Light</span>
-          </span>
-        </span>
+        <img src="images/love-light.svg?v=2" alt="Love &amp; Light Bakery" width="561" height="210" />
       </a>
       <div class="top-bar__nav-cluster">
         <button type="button" class="nav-bun" id="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
-          <span class="nav-bun__face" aria-hidden="true">
-            <span class="nav-bun__icing"></span>
-            <span class="nav-bun__seed nav-bun__seed--1"></span>
-            <span class="nav-bun__seed nav-bun__seed--2"></span>
-            <span class="nav-bun__seed nav-bun__seed--3"></span>
-          </span>
+          <span class="nav-bun__label" aria-hidden="true">Menu</span>
+          <span class="nav-bun__face" aria-hidden="true"></span>
         </button>
-        <div class="nav-hint" id="nav-hint" role="status" aria-live="polite">
-          <span class="nav-hint__label">click me</span>
-        </div>
       </div>
     </div>
     <nav id="site-menu" class="site-nav" aria-label="Primary">
       <div class="site-nav__scrim" aria-hidden="true"></div>
       <div class="site-nav__panel">
-        <p class="site-nav__tagline" aria-hidden="true">Pick your glaze path ✦</p>
+        <p class="site-nav__tagline" aria-hidden="true">Love &amp; Light Bakery</p>
         <ul class="site-nav__list" role="list">
           <li><a class="site-nav__link" href="index.html">Home</a></li>
           <li><a class="site-nav__link" href="menu.html">Menu</a></li>
@@ -141,41 +72,51 @@
               </a>
             </li>
           </ul>
+          <a class="nav-pickup" href="https://lovelightbakery.square.site/?owg-fulfillment=pickup&amp;fulfillment=PICKUP&amp;location=11f04d3260f3dde3bb543cecef6dbab4&amp;location_id=L8TZXZNDSPY2A&amp;rwg_token=ALcMQYbaeKPNEA4hoYIKNXeuPpoFuraRknJO5uGEhyGIo_CMEf2ymZk_YgST1Sw8fEwn-MdDdu7DiHiM2CbJje4yeQzW6flhuw%3D%3D#HITF7H3BSUPYGJAH3TNS2SXG" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"><path d="M4 7h16l1 13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M8.5 9V6a3.5 3.5 0 1 1 7 0v3"/><path fill="currentColor" stroke="none" d="M12 18c-1.2-1-4-2.6-4-4.5a2.2 2.2 0 0 1 4-1.3 2.2 2.2 0 0 1 4 1.3c0 1.9-2.8 3.5-4 4.5Z"/></svg>
+            Order pickup
+          </a>
         </div>
       </div>
     </nav>
   </header>
 
-  <main class="page-main" id="main" tabindex="-1">
-    <header class="page-hero">
-      <p class="eyebrow">Our story</p>
-      <h1>About Love &amp; Light</h1>
-      <p class="lede">We’re a tiny bakery with a loud love for dough, glaze, and the people who line up for both. Everything is made in small batches so freshness wins over flash.</p>
+  <main class="page-main shop-page shop-about" id="main" tabindex="-1">
+    <header class="page-hero shop-intro">
+      <div>
+        <p class="eyebrow">About Love &amp; Light</p>
+        <h1>Our little <em>donut shop.</em></h1>
+        <p class="lede">We’re a small plant-based bakery on Highland Drive in Salt Lake City. We spend our mornings frying dough, whisking glazes and getting to know the people who stop by.</p>
+        <div class="cta-row"><a class="cta cta--button" href="menu.html">See the menu</a><a class="cta" href="contact.html">Plan a visit</a></div>
+      </div>
+      <div class="pastry-art" aria-hidden="true"><img src="images/flavors/chocolate-coconut.webp" alt="" width="384" height="384" /><img src="images/flavors/blueberry-buttercream.webp" alt="" width="384" height="384" /><img src="images/flavors/homer.webp" alt="" width="384" height="384" /></div>
     </header>
 
-    <section class="page-section" aria-labelledby="about-why">
+
+    <section class="shop-section story-opener" aria-labelledby="about-why">
       <h2 id="about-why">Why we’re here</h2>
-      <p>Love &amp; Light started as a simple idea: serve donuts and coffee that feel handmade—craggy edges, real vanilla, espresso with crema you can see. We keep the menu plant-based because it’s how we like to cook, and we’d like to provide the healthier option to everyone’s favorite dessert. Who doesn’t love a good donut? Especially one where you won’t feel guilty for eating right after. Each glaze and each donut is never made with dyes, preservatives, harmful ingredients, and they are 90% organic so you can have peace of mind while enjoying these treats.</p>
+      <p>We started Love &amp; Light for the simple pleasure of a warm donut and a good cup of coffee. We wanted the craggy edges of an old-fashioned, the soft middle of a yeast donut and a whole case anyone eating plant-based could choose from.</p>
+      <p>Our donuts and glazes are 90% organic. We make them without artificial dyes or preservatives.</p>
     </section>
-
-    <section class="page-section" aria-labelledby="about-how">
+    <section class="shop-section" aria-labelledby="about-how">
       <h2 id="about-how">How we bake</h2>
-      <p>Yeast dough gets an overnight rest when we can spare the time. Cake batters are mixed the day you taste them. Glazes are whisked in small bowls so colors stay bright and flavors stay honest. If something runs out, we’re sorry—and we’ll point you to what just came out of the fryer.</p>
+      <div class="bake-steps">
+        <div><img src="images/flavors/classic-twist.webp" alt="" width="384" height="384" /><h3>Give it time</h3><p>When we can, we let the yeast dough rest overnight. That’s the dough we shape into twists and rings.</p></div>
+        <div><img src="images/flavors/old-fashioned.webp" alt="" width="384" height="384" /><h3>Mix it fresh</h3><p>For cake donuts, we mix the batter the same day you take that first bite through the crisp edges.</p></div>
+        <div><img src="images/flavors/homer.webp" alt="" width="384" height="384" /><h3>Whisk by hand</h3><p>We mix our glazes in small bowls. The bright pink on our Homer comes from beets.</p></div>
+      </div>
     </section>
-
-    <section class="page-section" aria-labelledby="about-neighborhood">
-      <h2 id="about-neighborhood">Sugar House</h2>
-      <p>You’ll find us on Highland Drive, wedged between errands and dog walks. Thursday through Sunday mornings are our rhythm: open at nine, close at 2:30pm, or when the case goes quiet. It’s a small window on purpose—we’d rather nail a few hours than stretch a thin day.</p>
-    </section>
-
-    <section class="page-section" aria-labelledby="about-dietary">
-      <h2 id="about-dietary">Dietary notes</h2>
-      <p>Our kitchen is plant-based. Gluten-friendly treats appear on select days; because we fry and glaze in shared space, we can’t promise a celiac-safe environment. Tell us what you need at the counter—we’ll be straight about what’s possible that morning.</p>
-    </section>
-
-    <div class="cta-row">
-      <a class="cta cta--button" href="menu.html">See the menu</a>
-      <a class="cta cta--ghost" href="contact.html">Plan a visit</a>
+    <div class="shop-pair">
+      <section aria-labelledby="about-neighborhood">
+        <h2 id="about-neighborhood">Sugar House mornings</h2>
+        <p>Our doors open at 9am Thursday through Sunday. We close at 2:30pm or when the last donut goes home.</p>
+        <a class="cta" href="contact.html">Find the shop</a>
+      </section>
+      <section aria-labelledby="about-dietary">
+        <h2 id="about-dietary">Dietary notes</h2>
+        <p>Everything is plant-based. We take preorders for gluten-friendly donuts, but we use flour in our shared kitchen and can’t promise a celiac-safe environment.</p>
+        <a class="cta" href="menu.html#menu-gf">See preorder options</a>
+      </section>
     </div>
 
     <footer class="site-footer-page">
@@ -191,12 +132,12 @@
           </a>
         </li>
       </ul>
-      <p>© Love &amp; Light Bakery</p>
+      <p>© Love &amp; Light Bakery · <a class="footer-reviews" href="reviews/">Reviews</a></p>
       <p class="site-credit"><a href="https://vibe89.com" target="_blank" rel="noopener noreferrer">Website designed by VIBE89</a></p>
     </footer>
   </main>
 
-  <script src="nav.js"></script>
+  <script src="nav.js?v=5"></script>
   <script src="decor.js?v=1"></script>
 </body>
 </html>

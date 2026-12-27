@@ -3,53 +3,8 @@
   if (!topBar) return;
 
   var scrollThreshold = 10;
-  var mqMobileNav = window.matchMedia("(max-width: 899px)");
-  var NAV_HINT_KEY = "loveandlight-nav-hint-dismissed-v2";
-  var navHint = document.getElementById("nav-hint");
-
-  function dismissNavHint() {
-    if (!navHint) return;
-    navHint.classList.remove("nav-hint--visible");
-    try {
-      localStorage.setItem(NAV_HINT_KEY, "1");
-    } catch (e) {}
-  }
-
-  /* No timers: hint tracks the solid nav bar only (scroll or flyout open). */
-  function updateNavHintVisibility() {
-    if (!navHint) return;
-    if (!mqMobileNav.matches) {
-      navHint.classList.remove("nav-hint--visible");
-      return;
-    }
-    try {
-      if (localStorage.getItem(NAV_HINT_KEY)) {
-        navHint.classList.remove("nav-hint--visible");
-        return;
-      }
-    } catch (e) {
-      return;
-    }
-    var barSolid =
-      topBar.classList.contains("top-bar--scrolled") ||
-      topBar.classList.contains("top-bar--open");
-    if (barSolid) {
-      navHint.classList.add("nav-hint--visible");
-    } else {
-      navHint.classList.remove("nav-hint--visible");
-    }
-  }
-
   function updateHeaderScrolled() {
-    var y = window.scrollY || document.documentElement.scrollTop || 0;
-    var innerPage = document.body.classList.contains("page--inner");
-    var homePage = document.body.classList.contains("page--home");
-    var scrolledPast = y > scrollThreshold;
-    var solidBar =
-      (innerPage && scrolledPast) ||
-      (homePage && mqMobileNav.matches && scrolledPast);
-    topBar.classList.toggle("top-bar--scrolled", solidBar);
-    updateNavHintVisibility();
+    topBar.classList.toggle("top-bar--scrolled", window.scrollY > scrollThreshold);
   }
 
   updateHeaderScrolled();
@@ -60,12 +15,6 @@
       updateHeaderScrolled();
     }
   });
-  if (typeof mqMobileNav.addEventListener === "function") {
-    mqMobileNav.addEventListener("change", updateHeaderScrolled);
-  } else if (typeof mqMobileNav.addListener === "function") {
-    mqMobileNav.addListener(updateHeaderScrolled);
-  }
-
   var toggle = document.getElementById("nav-toggle");
   var nav = document.getElementById("site-menu");
   var scrim = document.querySelector(".site-nav__scrim");
@@ -78,15 +27,12 @@
   function setOpen(v) {
     if (mq.matches) return;
     open = v;
-    if (v) {
-      dismissNavHint();
-    }
+    toggle.querySelector(".nav-bun__label").textContent = v ? "Close" : "Menu";
     nav.classList.toggle("site-nav--open", v);
     topBar.classList.toggle("top-bar--open", v);
     toggle.setAttribute("aria-expanded", String(v));
     toggle.setAttribute("aria-label", v ? "Close menu" : "Open menu");
     document.body.classList.toggle("nav-open", v);
-    updateNavHintVisibility();
     if (v) {
       var first = nav.querySelector(".site-nav__link");
       if (first) first.focus({ preventScroll: true });
@@ -112,7 +58,19 @@
   }
 
   document.addEventListener("keydown", function (e) {
+    if (!open) return;
     if (e.key === "Escape") close();
+    // Keep keyboard focus in the visible header while the mobile menu covers the page.
+    if (e.key !== "Tab") return;
+    var links = topBar.querySelectorAll("a[href], button");
+    var first = links[0], last = links[links.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   function onMqChange() {
@@ -122,6 +80,7 @@
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Open menu");
       document.body.classList.remove("nav-open");
+      toggle.querySelector(".nav-bun__label").textContent = "Menu";
       open = false;
     }
   }

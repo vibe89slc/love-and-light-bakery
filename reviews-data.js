@@ -1,8 +1,8 @@
 /* Google reviews for Love & Light Bakery, pulled 3 Nov 2026 from Google Maps.
    Five-star reviews with written text, in Google's "most relevant" order.
-   Regenerate by re-pulling the listing; see reviews.js's carousel below. */
+   Rating totals updated on 27 Dec 2026. After edits, run node scripts/build-reviews.cjs. */
 window.LLB = window.LLB || {};
-window.LLB.reviewStats = { rating: 4.8, count: 82, url: "https://www.google.com/maps/place/Love+%26+Light+Bakery/@40.724066,-111.8603927,17z/data=!4m8!3m7!1s0x87528b6991714a73:0x2669ce0fddde7a25!8m2!3d40.724066!4d-111.8603927!9m1!1b1!16s%2Fg%2F11md36w9xj" };
+window.LLB.reviewStats = { asOf: "2026-12-27", rating: 4.8, count: 90, countsByStar: [3, 0, 1, 4, 82], url: "https://www.google.com/maps/place/Love+%26+Light+Bakery/@40.724066,-111.8603927,17z/data=!4m8!3m7!1s0x87528b6991714a73:0x2669ce0fddde7a25!8m2!3d40.724066!4d-111.8603927!9m1!1b1!16s%2Fg%2F11md36w9xj" };
 window.LLB.reviews = [
  {
   "name": "Micah Suan",

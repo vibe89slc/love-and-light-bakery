@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 360">
+  <defs>
+    <pattern id="brick" width="54" height="23" patternUnits="userSpaceOnUse">
+      <rect width="54" height="23" fill="#f7d0b9"/>
+      <g fill="#df917d"><rect x="1" y=".5" width="25" height="10" rx="2"/><rect x="14" y="12" width="25" height="10" rx="2"/></g>
+      <path d="M0 12h11q2 0 2 2v6q0 2-2 2H0m54 0H42q-2 0-2-2v-6q0-2 2-2h12" fill="#d48977"/>
+      <rect x="28" y=".5" width="25" height="10" rx="2" fill="#ed9e84"/>
+    </pattern>
+    <linearGradient id="glass" x2="0.4" y2="1">
+      <stop stop-color="#413a50"/><stop offset="1" stop-color="#876578"/>
+    </linearGradient>
+    <linearGradient id="window" x2="0" y2="1">
+      <stop stop-color="#815976"/><stop offset="1" stop-color="#ffccae"/>
+    </linearGradient>
+    <g id="lamp">
+      <path d="M0 0v26" stroke="#433944" stroke-width="3"/><circle cy="34" r="9" fill="#fff5ab"/>
+      <path d="M-15 34Q0 7 15 34Z" fill="#f6aa76"/>
+    </g>
+    <g id="tray">
+      <path d="M0 0h163l-3 5H4Z" fill="#fff0d8"/>
+      <g stroke="#b96d3f" stroke-width="2"><rect x="6" y="-10" width="27" height="10" rx="5" fill="#f8ca69"/><rect x="36" y="-10" width="27" height="10" rx="5" fill="#e29566"/><rect x="66" y="-10" width="28" height="10" rx="5" fill="#fbbc70"/><rect x="96" y="-10" width="27" height="10" rx="5" fill="#eda769"/><rect x="126" y="-10" width="28" height="10" rx="5" fill="#f2bc7b"/></g>
+      <g fill="#ffabc5"><rect x="5" y="-11" width="28" height="6" rx="3"/><rect x="66" y="-11" width="28" height="6" rx="3"/><rect x="126" y="-11" width="28" height="6" rx="3"/></g>
+      <path d="M38-8h23m37 0h23" stroke="#723f38" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="pot">
+      <path d="M0 0q-48-27-38-48Q-23-54-6-19Q-21-71-4-73Q14-73 8-19Q38-58 42-39Q42-24 3 2" fill="#567858"/>
+      <path d="M-3 0Q-37-11-30-26Q-20-31-6-17Q-8-42 2-42Q10-43 8-17Q44-39 31-18L5 2" fill="#94ab70"/>
+      <path d="M-24-6h50l-7 41h-35Z" fill="#c46a4f"/><rect x="-28" y="-11" width="57" height="11" rx="3" fill="#f09472"/>
+    </g>
+  </defs>
+  <ellipse cx="242" cy="326" rx="228" ry="17" fill="#b47867" opacity=".18"/>
+  <rect x="51" y="27" width="385" height="296" rx="5" fill="#ba7564"/>
+  <rect x="49" y="24" width="379" height="294" fill="url(#brick)"/>
+  <path d="M49 26h379v9H49z" fill="#a05751" opacity=".56"/>
+  <rect x="41" y="14" width="400" height="15" rx="5" fill="#a95c53"/>
+  <rect x="40" y="11" width="399" height="12" rx="4" fill="#ffcfb2"/>
+  <path d="M69 318V146h338v172" fill="#362e3b"/>
+  <rect x="79" y="157" width="195" height="133" fill="url(#window)"/>
+  <use xlink:href="#lamp" x="121" y="157"/><use xlink:href="#lamp" x="231" y="157"/>
+  <path d="M79 278h195v12H79z" fill="#ed84a8"/>
+  <rect x="90" y="222" width="173" height="57" rx="5" fill="url(#glass)" stroke="#f7cbad" stroke-width="4"/>
+  <use xlink:href="#tray" x="96" y="244"/><use xlink:href="#tray" x="96" y="269"/>
+  <path d="M79 157h190L79 265Z" fill="#fff" opacity=".12"/>
+  <path d="M166 155h9v138h-9z" fill="#473343"/>
+  <rect x="284" y="157" width="113" height="160" fill="url(#glass)"/>
+  <path d="M284 157h113v23H284Z" fill="#f5dfcf"/>
+  <text x="340" y="174" text-anchor="middle" font-size="16" font-weight="bold" letter-spacing="4" font-family="sans-serif" fill="#503440">2142</text>
+  <path d="M286 186h111L286 275Z" fill="#fac6d8" opacity=".16"/>
+  <path d="M299 240v29" stroke="#ffdda0" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="340" cy="219" rx="30" ry="15" stroke="#fcaaca" stroke-width="2" fill="none"/>
+  <text x="340" y="224" font-size="13" font-weight="bold" font-family="sans-serif" text-anchor="middle" fill="#ffb2ce">OPEN</text>
+  <rect x="41" y="316" width="397" height="12" rx="5" fill="#b78075"/>
+  <rect x="39" y="314" width="395" height="9" rx="4" fill="#f6c3a9"/>
+  <use xlink:href="#pot" x="55" y="291"/>
+  <use xlink:href="#pot" x="425" y="292"/>
+  <g transform="translate(222 252) rotate(6)">
+    <path d="M-21 7h55l17 69H31Z" fill="#9d5f42"/>
+    <rect x="-29" width="64" height="79" fill="#ecac71" rx="4"/>
+    <rect x="-23" y="6" width="52" height="66" fill="#4a3943" rx="2"/>
+    <circle cx="3" cy="30" r="12" fill="none" stroke="#ffabcc" stroke-width="12"/>
+    <path d="M-12 56h31M-7 63h20" stroke="#fff3d6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

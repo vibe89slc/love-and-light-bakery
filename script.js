@@ -38,14 +38,13 @@
   var ANCHOR_VH = 0.22;         // a section has "arrived" when its top reaches this far down the viewport
   var DONUT_VISIBLE_FRAC = 0.44;
   var ROLL_DEG_PER_CHAPTER = 540;
-  var HERO_MAG_MIN = 1.2;       // giant opening donut, as a multiple of --donut-size
-  var HERO_MAG_MAX = 1.75;
-  var HERO_Y_VH = -0.05;        // opening donut sits a touch above center (shelf runs along the bottom)
+  var hero = document.getElementById("hero");
+  var shelf = document.getElementById("hero-carousel");
+  var heroY, heroScale;
   var DOCK_PX = 208;            // box size of the donut once it sits in the flavor card (disc is ~72% of it)
   var HOP_VH = 0.09;            // lift at the middle of a side-to-side crossing
-  var FRONT_FROM = 0.4;         // where the donut comes in front of the content on its way to the card
-  var LEAVE_AT_VH = 0.3;        // the donut rides with the card until the stage's center is this far down...
-  var LEAVE_OVER_VH = 0.42;     // ...then swings off to its next park over this much scroll
+  var LEAVE_AT_VH = 0.31;        // the donut rides with the card until the stage's center is this far down...
+  var LEAVE_OVER_VH = 0.48;     // ...then swings off to its next park over this much scroll
   var INTRO_MS = 1700;          // roll-in from off-screen on first paint
   var INTRO_ROLL_DEG = 420;
   var MOBILE_ROT_PER_PX = 0.48;
@@ -83,26 +82,35 @@
     var visible = DONUT_VISIBLE_FRAC * 2 * half;
     return side === "left" ? visible - half : window.innerWidth - visible + half;
   }
-  function heroMag() { return clamp((window.innerWidth - 560) / 560, HERO_MAG_MIN, HERO_MAG_MAX); }
-  function heroX(mag) {
-    var diam = donutBase() * mag;
-    var visible = 0.58 + 0.14 * clamp((window.innerWidth - 1000) / 600, 0, 1);
-    return window.innerWidth - visible * diam + diam / 2;
+  // Leave room for the back line and layer the italic lettering over the glaze.
+  var titleBack = hero.querySelector(".hero-title-line");
+  var centerX;
+  function measureHero() {
+    var top = document.querySelector(".top-bar").offsetHeight;
+    var bottom = shelf.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+    var room = Math.max(260, bottom - top);
+    var diameter = Math.min(window.innerWidth * .41, room * .93, 675);
+    var right = titleBack.offsetLeft + titleBack.offsetWidth + hero.querySelector(".panel__inner").offsetLeft;
+    centerX = Math.min(window.innerWidth - diameter * .53, right + diameter * .49);
+    heroY = top + room * .48 - window.innerHeight / 2;
+    heroScale = diameter / (donutBase() * .76);
   }
+  function heroX() { return centerX; }
   /* The flavor card's stage, live, in viewport coordinates (the donut layer is fixed). */
   function dockTarget() {
     if (!dockEl) return { ok: false, x: parkX("left"), y: 0 };
     var r = dockEl.getBoundingClientRect();
     return {
       ok: r.width > 0,
+      size: Math.min(DOCK_PX, r.height / .86),
       x: r.left + r.width / 2,
       y: r.top + r.height / 2 - window.innerHeight / 2 + 3 /* measured: lands a few px high, which suits the shadow below */
     };
   }
   /* Where the donut sits for each section. */
   function spot(k, mag0, dk) {
-    if (k === 0) return { x: heroX(mag0), y: HERO_Y_VH * window.innerHeight, mag: mag0 };
-    if (k === 1 && dk.ok) return { x: dk.x, y: dk.y, mag: DOCK_PX / donutBase() };
+    if (k === 0) return { x: heroX(), y: heroY, mag: mag0 };
+    if (k === 1 && dk.ok) return { x: dk.x, y: dk.y, mag: dk.size / donutBase() };
     return { x: parkX(k % 2 === 0 ? "right" : "left"), y: 0, mag: 1 };
   }
   /* Roll direction follows the horizontal travel: right→left is negative. */
@@ -129,28 +137,59 @@
     var sy = window.scrollY;
     var seg = Math.min(Math.floor(pos), travels - 1);
     var f = clamp(pos - seg, 0, 1);
-    var mag0 = heroMag();
+    var mag0 = heroScale;
     var dk = dockTarget();
-    /* Leaving the card follows the card itself, not the section anchor: the donut
-       stays in the stage while the stage is on screen and lifts off as it nears the top. */
+    // Follow the actual card while docked. The exit and return use the same
+    // path, with the layer change hidden above the viewport at the crest.
     if (seg === 1 && dk.ok) f = clamp((LEAVE_AT_VH * vh - (dk.y + vh / 2)) / (LEAVE_OVER_VH * vh), 0, 1);
     var s = smooth(f);
     var A = spot(seg, mag0, dk);
     var B = spot(seg + 1, mag0, dk);
-
     var x = lerp(A.x, B.x, s);
-    var y = lerp(A.y, B.y, s) - (seg >= 1 ? Math.sin(Math.PI * f) * HOP_VH * vh : 0);
+    var y = lerp(A.y, B.y, s);
     var mag = lerp(A.mag, B.mag, s);
     var rot = 0;
     for (var i = 0; i < seg; i += 1) rot += segRoll(i);
-    rot += segRoll(seg) * f;
+    rot += segRoll(seg) * s;
+    var inFront = false;
+    var behind = seg >= 2;
+    var other = flavorIdx !== 0;
+    var hidden = false;
+
+    if (seg === 0 && dk.ok) {
+      // Skirt the shelf on the right. Finish the approach at the card's height
+      // so the donut never travels over the flavor names or the section title.
+      var depart = smooth(f / .38);
+      var land = smooth((f - .43) / .57);
+      var rail = vw + (other ? dk.size * .64 : dk.size * .21);
+      var approach = smooth((f - .25) / .57);
+      x = lerp(lerp(A.x, rail, depart), B.x, other ? 0 : land);
+      y = lerp(A.y, Math.min(B.y, vh * .55), approach);
+      y = lerp(y, B.y, land);
+      mag = lerp(A.mag, B.mag, smooth(f / .56));
+      rot = 90 * depart + (segRoll(0) - 90) * land;
+      inFront = f > .12;
+      hidden = other && f >= .55;
+    } else if (seg === 1 && dk.ok) {
+      behind = f >= .44;
+      inFront = !behind;
+      hidden = other && !behind;
+      var crest = -vh / 2 - dk.size * .7;
+      var climb = smooth(f / .44);
+      var returnToPage = smooth((f - .44) / .56);
+      y = lerp(lerp(dk.y, crest, climb), 0, returnToPage);
+      x = lerp(dk.x, B.x, smooth(f * f * (2 - f)));
+      mag = lerp(A.mag, B.mag, returnToPage);
+    } else if (seg >= 2) {
+      y -= Math.sin(Math.PI * f) * HOP_VH * vh;
+    }
 
     /* First paint: roll in from past the right edge, fading out once the visitor scrolls. */
     if (introStart !== null) {
       var e = easeOutCubic((performance.now() - introStart) / INTRO_MS);
       var w = (1 - e) * (1 - clamp(pos * 3, 0, 1));
       if (e >= 1) introStart = null;
-      x += w * (vw + mag0 * donutBase() * 0.6 - heroX(mag0));
+      x += w * (vw + mag0 * donutBase() * 0.6 - heroX());
       rot -= w * INTRO_ROLL_DEG;
     }
 
@@ -159,9 +198,14 @@
     donut.style.setProperty("--donut-rot", rot.toFixed(2) + "deg");
     donut.style.setProperty("--donut-mag", mag.toFixed(4));
 
-    var nearCard = dk.ok && pos > FRONT_FROM && (seg === 0 || (seg === 1 && f < 0.85));
-    frontOn = setFlag(body, "is-donut-front", nearCard, frontOn);
-    handedOff = setFlag(donut, "is-handed-off", dk.ok && flavorIdx !== 0 && pos > 0.55 && (seg === 0 || (seg === 1 && f < 0.5)), handedOff);
+    // Never lower opacity over the picker. At the crest the entire donut
+    // is offscreen and can safely change into the background illustration.
+    var edge = Math.min(x, vw - x);
+    var nearMargin = smooth((Math.max(0, (vw - 1060) / 2) - edge) / 240);
+    donut.parentElement.style.opacity = behind ? .09 + nearMargin * .91 : 1;
+    frontOn = setFlag(body, "is-donut-front", inFront, frontOn);
+    dockedOn = setFlag(body, "is-donut-docked", dk.ok && !other, dockedOn);
+    handedOff = setFlag(donut, "is-handed-off", hidden, handedOff);
 
     /* Fixed washes crossfade with the section in view. */
     backdrops.forEach(function (b, k) { b.style.opacity = (1 - clamp(Math.abs(k - pos), 0, 1)).toFixed(3); });
@@ -178,7 +222,9 @@
     rafId = null;
     var target = targetFromScroll();
     var diff = target - pos;
-    if (Math.abs(diff) < 0.0005) pos = target; else pos += diff * SMOOTH;
+    // Bound lag on quick flicks and anchor jumps. Track the card directly.
+    if (Math.abs(diff) < .0005 || (target >= 1 && target <= 2)) pos = target;
+    else pos = target - clamp(diff * (1 - SMOOTH), -.055, .055);
     renderFlow();
     if (Math.abs(target - pos) > 0.0005 || introStart !== null) rafId = window.requestAnimationFrame(frame);
   }
@@ -188,6 +234,7 @@
     if (rafId !== null) { window.cancelAnimationFrame(rafId); rafId = null; }
     introStart = null;
     donut.style.removeProperty("--donut-mag");
+    donut.parentElement.style.removeProperty("opacity");
     frontOn = setFlag(body, "is-donut-front", false, frontOn);
     handedOff = setFlag(donut, "is-handed-off", false, handedOff);
     dockedOn = setFlag(body, "is-donut-docked", false, dockedOn);
@@ -199,6 +246,17 @@
   /* ---------- stacked (phone / tablet) ---------- */
   function renderStack() {
     mobileRaf = null;
+    if (mode !== "stack") return;
+    // Use the stage's stationary parent to avoid feedback from the roll itself.
+    if (dockEl) {
+      var card = dockEl.parentElement.getBoundingClientRect();
+      var cardTop = card.top;
+      var exit = flavorIdx === 0 ? smooth((165 - cardTop) / 140) : 0;
+      // Include the side margin on wider tablets so the whole ring leaves the screen.
+      var distance = card.left + dockEl.offsetWidth * 1.45;
+      dockEl.style.transform = exit ? "translateX(" + (-distance * exit) + "px) rotate(" + (-210 * exit) + "deg)" : "";
+      donut.parentElement.style.opacity = .12 * smooth((80 - cardTop) / 200);
+    }
     var y = window.scrollY;
     donut.style.setProperty("--donut-x", parkX("right").toFixed(2) + "px");
     donut.style.setProperty("--donut-rot", (y * MOBILE_ROT_PER_PX).toFixed(2) + "deg");
@@ -224,6 +282,10 @@
   function setMode(next) {
     if (next === mode) return;
     mode = next;
+    if (dockEl) {
+      dockEl.style.transform = "";
+      dockEl.style.opacity = "";
+    }
     if (mode === "reduced") {
       body.classList.remove("is-flow", "is-mobile-stack");
       clearFlow();
@@ -232,7 +294,7 @@
     if (mode === "flow") {
       body.classList.add("is-flow");
       body.classList.remove("is-mobile-stack");
-      dockedOn = setFlag(body, "is-donut-docked", flavorIdx === 0, dockedOn);
+      measureHero();
       observeReveal();
       pos = targetFromScroll();
       if (window.scrollY < 8 && !introDone) { introStart = performance.now(); introDone = true; }
@@ -250,7 +312,7 @@
   function onResize() {
     var next = prefersReduced ? "reduced" : (isFlowWidth() ? "flow" : "stack");
     if (next !== mode) { setMode(next); return; }
-    if (mode === "flow") { pos = targetFromScroll(); renderFlow(); }
+    if (mode === "flow") { measureHero(); pos = targetFromScroll(); renderFlow(); }
     else if (mode === "stack") renderStack();
   }
   function onScroll() {
@@ -263,9 +325,8 @@
   document.addEventListener("llb:flavor", function (e) {
     flavorIdx = e.detail && typeof e.detail.index === "number" ? e.detail.index : 0;
     if (mode === "flow") {
-      dockedOn = setFlag(body, "is-donut-docked", flavorIdx === 0, dockedOn);
       renderFlow();
-    }
+    } else if (mode === "stack") renderStack();
   });
 
   if ("scrollRestoration" in history) history.scrollRestoration = "auto";
@@ -274,4 +335,11 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   if (window.visualViewport) window.visualViewport.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("load", onResize);
+  if ("ResizeObserver" in window) {
+    var layoutObserver = new ResizeObserver(onResize);
+    layoutObserver.observe(hero);
+    layoutObserver.observe(shelf);
+    layoutObserver.observe(track);
+    layoutObserver.observe(titleBack);
+  }
 })();

@@ -10,8 +10,8 @@ Every page
 Logo wordmark (readable text, with a donut illustration as the “O” in Love)
   Love & Light
 
-Hint next to the menu button
-  click me
+Mobile navigation button
+  Menu / Close
 
 Navigation
   Home
@@ -34,23 +34,57 @@ Home
 
 Your local doughnut dealer
 
-Donuts made with
-Love & Light.
+Donuts made
+with Love & Light.
 
-A bright little Sugar House shop — yeast-raised donuts, old fashioneds, and rotating glazes, plus espresso on the side. We lead with flavor first; if you’re after vegan, dairy-free, or gluten-friendly options, ask what’s on the board — the team’s happy to point you to what fits. Keep scrolling — the donut rolls through and pushes each chapter aside, then the next one fades in.
+Plant-based donuts, rotating glazes and espresso from our little shop in Sugar House, Salt Lake City.
 
-Sugar House · Salt Lake City
+Order pickup
+Explore flavors
+Thu–Sun · 9am–2:30pm or until sold out
+
+Fresh from the case
+Pause / Play
+
+The lineup
+Pick your flavors
+Tap a donut for details. Flavors rotate weekly.
+
+Filters on Home and Menu
+All flavors · Yeast-raised · Filled · Fritters · Donut holes · Old-fashioned · Gluten-free
+Flavor names and descriptions are in flavors.js.
+
+Full menu & espresso bar
+
+Open the box / Close the box
 
 Small batches, big welcome
 
-We’re a neighborhood bakery in Sugar House built around really good donuts — fluffy yeast donuts, cake donuts, and old fashioneds as big as your hopes, with glazes that change by the week. Ingredients stay thoughtful: no artificial dyes (you might spot beet in a pink “Homer”), real espresso drinks, cinnamon rolls, muffins, and a few nostalgic treats. Everything is plant-based and dairy-free, so vegan guests can order anything on the board — we just don’t hang the whole brand on a label. We also keep gluten-friendly picks in the rotation when we can; since the kitchen works with flour, ask what’s available that day if you’re avoiding gluten. Fritter Friday is our weekly fruit-fritter flex—flavors usually hit Instagram first, and the good stuff moves fast.
+Our Sugar House mornings start with fluffy yeast donuts, crisp old fashioneds and glazes we whisk in small bowls. That pink on the Homer? It comes from beets.
 
-  Yeast & old fashioned Donuts
-  Espresso bar
-  Vegan options — full menu
-  Gluten-free vanilla, maple & chocolate — by pre-order
-  Fritter Friday — see Instagram
-  Online ordering — pickup (links to the Square order page)
+How we bake
+
+Before you visit
+
+When should I stop by?
+
+We open at 9am Thursday through Sunday. Come early for the widest choice. We close at 2:30pm or when we sell out. You can also order ahead for pickup.
+
+Is the whole menu vegan?
+
+Yes, everything on the board is plant-based and dairy-free, right down to the espresso bar.
+
+How do I preorder gluten-free donuts?
+
+Call (801) 698-3235 for vanilla, maple or chocolate. We use flour in the same kitchen, so we can’t promise a celiac-safe environment.
+
+What’s Fritter Friday?
+
+Friday is our day for fruit fritters. Check Instagram for this week’s flavor.
+
+Can I order for a crowd?
+
+We pack assorted boxes by the dozen. For larger orders, 48 hours’ notice helps. See our catering options for coffee and pickup details.
 
 What Salt Lake says
 
@@ -94,7 +128,9 @@ Sugar House · SLC
 
 Menu
 
-Yeast-raised donuts, cake-style classics, and espresso drinks made to match a slow Saturday morning. Selection rotates—when you visit, the case is the truth.
+Yeast-raised donuts, cake-style classics, and espresso drinks made to match a slow Saturday morning. Flavors rotate weekly.
+
+Yeast-raised · Filled & specials · Gluten-free · Espresso bar · Extras · Hall of Fame
 
 Yeast-raised
   Single donut — $5.25
@@ -192,6 +228,8 @@ Catering
 --------------------------------------------------------------------------------
 
 Treats at scale
+
+Open the box / Close the box
 
 Catering
 

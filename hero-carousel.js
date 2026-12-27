@@ -1,11 +1,9 @@
-/* ===== Hero flavor carousel =====
-   Coverflow-style auto-advancing showcase that reuses the shared flavor
-   list + donut builder (flavors.js). Self-contained: button/dot controls
-   don't interfere with the home page's scroll-push stage. */
+/* The featured shelf links to the matching flavor in the picker below. */
 (function () {
   var root = document.getElementById("hero-carousel");
   var track = document.getElementById("hero-carousel-track");
-  var dotsWrap = document.getElementById("hero-carousel-dots");
+  var counter = document.getElementById("hero-counter");
+  var toggle = document.getElementById("hero-toggle");
   var caption = document.getElementById("hero-carousel-caption");
   if (!root || !track || !caption || !window.LLB) return;
 
@@ -13,53 +11,39 @@
   if (!flavors.length) return;
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var AUTOPLAY_MS = 3400;
+  var AUTOPLAY_MS = 5000;
   var SHELF_REACH = 5;          // cells shown either side of the active one (desktop shelf)
   var active = 0;
   var timer = null;
+  var paused = reduce;
+  var inView = true;
+  var hovering = false;
 
   var slides = flavors.map(function (f, i) {
-    var slide = document.createElement("div");
+    var slide = document.createElement("a");
+    slide.href = "#menu";
+    slide.setAttribute("aria-label", "Explore " + f.name);
     slide.className = "hero-flavor" + (f.gf ? " is-gf" : "");
     slide.style.cssText = window.LLB.flavorVars(f);
     slide.innerHTML =
-      '<div class="hero-flavor__stage">' + window.LLB.donutSVG(f, i, "hero") + window.LLB.gfBadge(f, true) + "</div>" +
+      '<div class="hero-flavor__stage">' + window.LLB.donutArt(f) + window.LLB.gfBadge(f, true) + "</div>" +
       '<span class="hero-flavor__name">' + f.name + "</span>" +
       '<span class="hero-flavor__tag">' + f.tag + "</span>";
     slide.addEventListener("click", function () {
-      if (i !== active) { go(i); restart(); }
+      document.dispatchEvent(new CustomEvent("llb:preview", { detail: i }));
     });
     track.appendChild(slide);
     return slide;
   });
 
-  var dots = flavors.map(function (f, i) {
-    var dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "hero-carousel__dot";
-    dot.setAttribute("role", "tab");
-    dot.setAttribute("aria-label", f.name);
-    dot.setAttribute("aria-controls", "hero-carousel-caption");
-    dot.tabIndex = i === 0 ? 0 : -1; // one tab stop; arrows move between flavors
-    dot.addEventListener("click", function () {
-      go(i);
-      restart();
-    });
-    dot.addEventListener("keydown", function (e) {
-      var n = flavors.length;
-      var target = null;
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") target = active + 1;
-      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") target = active - 1;
-      else if (e.key === "Home") target = 0;
-      else if (e.key === "End") target = n - 1;
-      if (target === null) return;
-      e.preventDefault();
-      go(target);
-      restart();
-      dots[active].focus();
-    });
-    dotsWrap.appendChild(dot);
-    return dot;
+  track.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft") prev();
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else return;
+    e.preventDefault();
+    slides[active].focus({ preventScroll: true });
   });
 
   function render() {
@@ -73,6 +57,8 @@
       // Desktop shelf: cells sit at rel * cell width; anything past the
       // visible run is parked without a transition so it never ghosts across.
       slide.style.setProperty("--rel", rel);
+      slide.tabIndex = rel === 0 ? 0 : -1;
+      slide.setAttribute("aria-hidden", String(rel !== 0));
       slide.classList.toggle("is-off", Math.abs(rel) > SHELF_REACH);
 
       slide.classList.remove("is-active", "is-prev", "is-next", "is-far-prev", "is-far-next");
@@ -82,11 +68,7 @@
       else if (rel < -1) slide.classList.add("is-far-prev");
       else slide.classList.add("is-far-next");
     });
-    dots.forEach(function (dot, i) {
-      dot.classList.toggle("is-active", i === active);
-      dot.setAttribute("aria-selected", i === active ? "true" : "false");
-      dot.tabIndex = i === active ? 0 : -1;
-    });
+    counter.textContent = (active + 1) + " / " + n;
     var f = flavors[active];
     caption.innerHTML =
       '<span class="hero-carousel__name">' + f.name + "</span>" +
@@ -102,37 +84,38 @@
   function next() { go(active + 1); }
   function prev() { go(active - 1); }
 
-  function start() {
-    if (reduce || timer) return;
-    timer = window.setInterval(next, AUTOPLAY_MS);
+  function syncPlayback() {
+    window.clearInterval(timer);
+    var playing = !paused && !hovering && inView && !document.hidden;
+    if (playing) timer = window.setInterval(next, AUTOPLAY_MS);
+    caption.setAttribute("aria-live", playing ? "off" : "polite");
+    toggle.textContent = paused ? "Play" : "Pause";
   }
 
-  function stop() {
-    if (timer) { window.clearInterval(timer); timer = null; }
-  }
-
-  function restart() {
-    stop();
-    start();
-  }
-
-  var prevBtn = root.querySelector(".hero-carousel__nav--prev");
-  var nextBtn = root.querySelector(".hero-carousel__nav--next");
-  if (prevBtn) prevBtn.addEventListener("click", function () { prev(); restart(); });
-  if (nextBtn) nextBtn.addEventListener("click", function () { next(); restart(); });
-
-  // Pause while the visitor is interacting / hovering.
-  root.addEventListener("mouseenter", stop);
-  root.addEventListener("mouseleave", start);
-  root.addEventListener("focusin", stop);
-  root.addEventListener("focusout", start);
-
-  // Pause when the home page tab/section isn't visible.
-  document.addEventListener("visibilitychange", function () {
-    if (document.hidden) stop();
-    else start();
+  toggle.addEventListener("click", function () {
+    paused = !paused;
+    hovering = false;
+    syncPlayback();
   });
-
+  function manual(step) {
+    paused = true;
+    syncPlayback();
+    step();
+  }
+  root.querySelector(".hero-carousel__nav--prev").addEventListener("click", function () { manual(prev); });
+  root.querySelector(".hero-carousel__nav--next").addEventListener("click", function () { manual(next); });
+  root.addEventListener("mouseenter", function () { hovering = true; syncPlayback(); });
+  root.addEventListener("mouseleave", function () { hovering = false; syncPlayback(); });
+  root.addEventListener("focusin", function (event) {
+    if (event.target !== toggle) { paused = true; syncPlayback(); }
+  });
+  document.addEventListener("visibilitychange", syncPlayback);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      syncPlayback();
+    }).observe(root);
+  }
   render();
-  start();
+  syncPlayback();
 })();

@@ -26,7 +26,7 @@
         stars(r.rating) +
         '<blockquote class="rc__quote"><p>' + esc(r.text) + "</p></blockquote>" +
         '<button type="button" class="rc__more" aria-expanded="false" hidden>Read more</button>' +
-        '<figcaption class="rc__cite"><strong>' + esc(r.name) + "</strong><span>" + esc(r.when) + " · Google</span></figcaption>" +
+        '<figcaption class="rc__cite"><strong>' + esc(r.name) + "</strong><span>Google</span></figcaption>" +
       "</figure>"
     );
   }).join("");

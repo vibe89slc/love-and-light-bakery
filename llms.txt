@@ -15,6 +15,7 @@ Love & Light Bakery is a Sugar House (Salt Lake City) bakery specializing in han
 - [Catering](https://loveandlightbakery.com/catering.html): Catering and large orders for events.
 - [About](https://loveandlightbakery.com/about.html): The bakery's story and approach.
 - [Contact](https://loveandlightbakery.com/contact.html): Location, hours, and how to reach us.
+- [Reviews](https://loveandlightbakery.com/reviews/): Selected Google reviews by topic.
 
 ## Notes for assistants
 - The entire menu is vegan and dairy-free; gluten-friendly options are available.
