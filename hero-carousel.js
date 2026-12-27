@@ -20,10 +20,10 @@
 
   var slides = flavors.map(function (f, i) {
     var slide = document.createElement("div");
-    slide.className = "hero-flavor";
+    slide.className = "hero-flavor" + (f.gf ? " is-gf" : "");
     slide.style.cssText = window.LLB.flavorVars(f);
     slide.innerHTML =
-      '<div class="hero-flavor__stage">' + window.LLB.donutSVG(f, i, "hero") + "</div>" +
+      '<div class="hero-flavor__stage">' + window.LLB.donutSVG(f, i, "hero") + window.LLB.gfBadge(f, true) + "</div>" +
       '<span class="hero-flavor__name">' + f.name + "</span>" +
       '<span class="hero-flavor__tag">' + f.tag + "</span>";
     slide.addEventListener("click", function () {
@@ -90,7 +90,7 @@
     var f = flavors[active];
     caption.innerHTML =
       '<span class="hero-carousel__name">' + f.name + "</span>" +
-      '<span class="hero-carousel__caption-tag">' + f.tag + "</span>";
+      '<span class="hero-carousel__caption-tag' + (f.gf ? " is-gf" : "") + '">' + f.tag + "</span>";
   }
 
   function go(i) {

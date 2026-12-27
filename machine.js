@@ -17,6 +17,7 @@
 
   /* Prices mirror menu.html; only the shop should edit them. */
   function priceFor(f) {
+    if (f.gf) return "Pre-order with the shop · made in a kitchen that also uses flour";
     switch (f.tag) {
       case "Filled": return f.name === "Boston Cream" ? "$5 each" : "$4.75 each";
       case "Fridays": return "$5.25 · Fritter Friday only";
@@ -28,12 +29,12 @@
   var buttons = flavors.map(function (f, i) {
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "machine__btn";
+    b.className = "machine__btn" + (f.gf ? " is-gf" : "");
     b.style.cssText = window.LLB.flavorVars(f);
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", "false");
     b.tabIndex = -1; // the checked flavor is the group's single tab stop
-    b.innerHTML = window.LLB.donutSVG(f, i, "mk") + '<span class="machine__btn-name">' + f.name + "</span>";
+    b.innerHTML = window.LLB.gfBadge(f, true) + window.LLB.donutSVG(f, i, "mk") + '<span class="machine__btn-name">' + f.name + "</span>";
     var art = b.querySelector("svg");
     if (art) { art.setAttribute("aria-hidden", "true"); art.removeAttribute("role"); art.removeAttribute("aria-label"); }
     b.addEventListener("click", function () { select(i, true); });
@@ -56,6 +57,7 @@
       void stage.offsetWidth; // restart the pop
       stage.classList.add("is-swapping");
     }
+    pick.classList.toggle("is-gf", !!f.gf);
     tag.textContent = f.tag;
     name.textContent = f.name;
     desc.textContent = f.desc;

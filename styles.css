@@ -2867,3 +2867,88 @@ body.is-donut-docked .machine__pick-stage .llb-donut {
   .rc__track { scroll-behavior: auto; }
   .rc__btn { transition: none; }
 }
+
+/* ===== Gluten-free flavors: sage card, wheat-free badge ===== */
+:root {
+  --gf: #3f6b4c;
+  --gf-soft: #e4efe2;
+  --gf-line: rgba(63, 107, 76, 0.38);
+}
+
+.gf-badge,
+.is-gf .hof-card__tag,
+.is-gf .machine__pick-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gf-soft);
+  color: var(--gf);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gf-badge::before,
+.is-gf .hof-card__tag::before,
+.is-gf .machine__pick-tag::before {
+  content: "";
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: url("icons/gluten-free.svg") center / contain no-repeat;
+}
+
+.hof-card.is-gf,
+.machine__pick.is-gf {
+  background: linear-gradient(160deg, rgba(247, 251, 245, 0.97), rgba(228, 239, 226, 0.88));
+}
+
+.machine__pick.is-gf {
+  border-color: var(--gf-line);
+}
+
+.hof-card.is-gf::before {
+  background: linear-gradient(140deg, rgba(63, 107, 76, 0.6), rgba(143, 184, 138, 0.6), rgba(63, 107, 76, 0.5));
+}
+
+.machine__btn.is-gf {
+  position: relative;
+  background: rgba(228, 239, 226, 0.8);
+  border-color: var(--gf-line);
+}
+
+.machine__btn.is-gf:hover,
+.machine__btn.is-gf[aria-checked="true"] {
+  background: #f4f9f2;
+}
+
+.machine__btn .gf-badge {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  padding: 0.12rem 0.36rem;
+  background: #fff;
+}
+
+.hero-flavor__stage .gf-badge {
+  position: absolute;
+  right: -2px;
+  bottom: 8px;
+  box-shadow: 0 2px 8px rgba(44, 36, 32, 0.14);
+}
+
+.hero-carousel__caption-tag.is-gf,
+body.is-flow .hero-flavor.is-gf .hero-flavor__tag {
+  color: var(--gf);
+  font-weight: 600;
+}
+
+.menu-board__section--gf {
+  background: linear-gradient(160deg, rgba(247, 251, 245, 0.97), rgba(228, 239, 226, 0.88));
+  border-color: var(--gf-line);
+}

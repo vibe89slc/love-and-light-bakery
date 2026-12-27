@@ -3,7 +3,8 @@
    Edit this list to add/remove flavors or tweak copy & colors.
    Each entry: name, tag (small label), desc (one fun line),
    shape ("ring" | "twist" | "holes" | "bun"),
-   topping ("none" | "sprinkles" | "crumb" | "drizzle" | "berries" | "smores"),
+   topping ("none" | "sprinkles" | "crumb" | "drizzle" | "berries" | "smores" | "beans" | "zigzag"),
+   gf: true marks a gluten-free flavor (green card + "Gluten-free" badge),
    and colors: dough, glaze, plus optional drizzle/crumb accents. */
 (function () {
   var DOUGH = "#cb9d61"; // standard fried-dough tone
@@ -81,7 +82,17 @@
       desc: "A pillowy yeast donut tumbled in fine sugar. Simple, snowy, irresistible." },
     { name: "Sugar Twist", tag: "Yeast", shape: "twist", topping: "none",
       glaze: "#efe0c6",
-      desc: "Our hand-twisted spiral dusted in sugar. Twice the edges to love." }
+      desc: "Our hand-twisted spiral dusted in sugar. Twice the edges to love." },
+    // Gluten-free lineup. The name says it too, since Maple and Vanilla have regular versions.
+    { name: "Gluten-Free Vanilla", tag: "Gluten-free", gf: true, shape: "ring", topping: "beans",
+      dough: "#d9b27a", glaze: "#fbf3dc", crumb: "#4a3426",
+      desc: "Creamy vanilla glaze on a gluten-free donut. Simple, sweet, and all yours." },
+    { name: "Gluten-Free Maple", tag: "Gluten-free", gf: true, shape: "ring", topping: "zigzag",
+      dough: "#d9b27a", glaze: "#d8924a", drizzle: "#fbe7c8",
+      desc: "Our cozy maple glaze, now on a gluten-free donut. Pancake mornings for everybody." },
+    { name: "Gluten-Free Chocolate", tag: "Gluten-free", gf: true, shape: "ring", topping: "zigzag",
+      dough: "#d9b27a", glaze: "#4f2d1b", drizzle: "#a8693f",
+      desc: "Rich chocolate glaze on a gluten-free donut. Deep cocoa, glossy finish." }
   ];
 
   function topping(f) {
@@ -108,6 +119,14 @@
       case "drizzle":
         return '<path d="M34 50 q10 -8 20 0 q10 8 20 0 q8 -6 14 0" stroke="var(--drizzle)" stroke-width="3" fill="none" stroke-linecap="round"/>' +
           '<path d="M34 70 q10 -8 20 0 q10 8 20 0 q8 -6 14 0" stroke="var(--drizzle)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>';
+      case "beans": {
+        var v = [[42, 50, 20], [54, 36, -30], [70, 38, 50], [82, 52, -15], [80, 70, 35], [66, 82, -40], [48, 80, 15], [36, 66, 60], [60, 30, 5], [88, 62, 70]];
+        return v.map(function (p) {
+          return '<rect x="' + p[0] + '" y="' + p[1] + '" width="4.2" height="1.5" rx="0.75" fill="var(--crumb)" opacity=".75" transform="rotate(' + p[2] + ' ' + p[0] + ' ' + p[1] + ')"/>';
+        }).join("");
+      }
+      case "zigzag":
+        return '<path d="M26 44 L46 28 L40 56 L68 24 L52 78 L84 34 L66 90 L94 52 L84 84" stroke="var(--drizzle)" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
       case "smores": {
         var marsh = [[44, 42], [64, 40], [54, 70]];
         var s = marsh.map(function (p) {
@@ -220,5 +239,11 @@
       ";--fill:" + (f.fill || "#f7e4a0");
   }
 
-  window.LLB = { flavors: FLAVORS, donutSVG: donutSVG, flavorVars: flavorVars, DOUGH: DOUGH };
+  /* Small badge for gluten-free flavors; empty for everything else. */
+  function gfBadge(f, short) {
+    if (!f.gf) return "";
+    return '<span class="gf-badge"' + (short ? ' aria-hidden="true"' : "") + ">" + (short ? "GF" : "Gluten-free") + "</span>";
+  }
+
+  window.LLB = { gfBadge: gfBadge, flavors: FLAVORS, donutSVG: donutSVG, flavorVars: flavorVars, DOUGH: DOUGH };
 })();

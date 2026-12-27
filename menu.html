@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body class="page--inner">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -202,6 +202,28 @@
         </ul>
       </section>
 
+      <section class="menu-board__section menu-board__section--gf" aria-labelledby="menu-gf">
+        <h2 id="menu-gf">Gluten-free</h2>
+        <p class="menu-board__note">By pre-order, so we can prepare them properly. Call <a href="tel:+18016983235">(801) 698-3235</a> or ask at the counter for pricing.</p>
+        <ul class="menu-list">
+          <li>
+            <span class="menu-list__name">Vanilla</span>
+            <span class="gf-badge">Gluten-free</span>
+            <p class="menu-list__detail">Creamy vanilla glaze with vanilla-bean flecks.</p>
+          </li>
+          <li>
+            <span class="menu-list__name">Maple</span>
+            <span class="gf-badge">Gluten-free</span>
+            <p class="menu-list__detail">Cozy maple glaze with a sweet drizzle.</p>
+          </li>
+          <li>
+            <span class="menu-list__name">Chocolate</span>
+            <span class="gf-badge">Gluten-free</span>
+            <p class="menu-list__detail">Rich chocolate glaze with a chocolate drizzle.</p>
+          </li>
+        </ul>
+      </section>
+
       <section class="menu-board__section" aria-labelledby="menu-espresso">
         <h2 id="menu-espresso">Espresso bar</h2>
         <p class="menu-board__note">Oat milk available; ask for today’s single-origin if you’re curious.</p>
@@ -273,11 +295,11 @@
       <!-- Cards render from the HOF_FLAVORS array in the script below — edit names, descriptions, and colors there. -->
       <div class="hof-grid" id="hof-grid"></div>
       <noscript>
-        <p class="hof-noscript">Our flavor lineup: Maple Cinnamon Crumb, Strawberry Cinnamon Crumb, Strawberry Glazed, Classic Glazed, Old-Fashioned, Vanilla Glazed, Classic Twist, Vanilla Twist, S’mores, Cookie Butter, Blueberry Buttercream, Classic Donut Holes, Old-Fashioned Donut Holes, Boston Cream, and the Homer. Selection rotates — the case is the truth.</p>
+        <p class="hof-noscript">Our flavor lineup: Maple Cinnamon Crumb, Strawberry Cinnamon Crumb, Strawberry Glazed, Classic Glazed, Old-Fashioned, Vanilla Glazed, Classic Twist, Vanilla Twist, S’mores, Cookie Butter, Blueberry Buttercream, Classic Donut Holes, Old-Fashioned Donut Holes, Boston Cream, the Homer, Gluten-Free Vanilla, Gluten-Free Maple, and Gluten-Free Chocolate. Selection rotates — the case is the truth.</p>
       </noscript>
     </section>
 
-    <p class="menu-disclaimer"><strong>Note:</strong> Our kitchen is plant-based. Gluten friendly options will have to be pre-ordered as it is harder to prepare — tell us what you need at the counter and we’ll point to what’s safest. Ingredients and allergens can change with seasonal recipes.</p>
+    <p class="menu-disclaimer"><strong>Note:</strong> Our kitchen is plant-based. Gluten friendly options will have to be pre-ordered as it is harder to prepare — tell us what you need at the counter and we’ll point to what’s safest. Our gluten-free donuts are made in a kitchen that also uses flour, so we can’t promise they’re safe for celiac disease. Ingredients and allergens can change with seasonal recipes.</p>
 
     <div class="cta-row">
       <a class="cta cta--ghost" href="contact.html">Visit &amp; hours</a>
@@ -309,7 +331,7 @@
 
   <script src="nav.js"></script>
   <script src="decor.js?v=1"></script>
-  <script src="flavors.js?v=7"></script>
+  <script src="flavors.js?v=8"></script>
   <script>
     /* Render the Hall of Fame grid from the shared flavor list (flavors.js). */
     (function () {
@@ -321,7 +343,7 @@
 
       window.LLB.flavors.forEach(function (f, i) {
         var card = document.createElement("article");
-        card.className = "hof-card";
+        card.className = "hof-card" + (f.gf ? " is-gf" : "");
         card.style.cssText = window.LLB.flavorVars(f);
         card.style.transitionDelay = (i % 4) * 0.06 + "s";
         card.innerHTML =
